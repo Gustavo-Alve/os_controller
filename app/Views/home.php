@@ -43,10 +43,10 @@
             </div>
         </div>
 
-        <nav class="nav-tabs">
-           <a href="/os_controller/os">Cadastrar OS</a>
-           <a href="">Verificar Status</a>
-           <a href="">Sobre</a>
+       <nav class="nav-tabs">
+           <a href="/os_controller/home" class="active">Home</a>
+           <a href="" class="active">Verificar Status</a>
+           <a href="/os_controller/os" class="active">Cadastrar OS</a>
         </nav>
     </header>
 

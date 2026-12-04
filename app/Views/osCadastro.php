@@ -46,9 +46,9 @@
         </div>
 
         <nav class="nav-tabs">
-           <a href="/os_controller/os">Cadastrar OS</a>
-           <a href="">Verificar Status</a>
-           <a href="">Sobre</a>
+           <a href="/os_controller/home" class="active">Home</a>
+           <a href="" class="active">Verificar Status</a>
+           <a href="/os_controller/os" class="active">Cadastrar OS</a>
         </nav>
     </header>
 <!--HEADER -->
@@ -88,12 +88,13 @@
                     <?php if (!empty($tiposServico)): ?>
                         <?php foreach ($tiposServico as $tipo): ?>
                             <option value="<?= htmlspecialchars($tipo['id']) ?>">
-                                <?= htmlspecialchars($tipo['nome']) ?>
+                                <?= htmlspecialchars($tipo['descricao']) ?>
                             </option>
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </select>
             </div>
+             <!-- Linha 2: Tipo de Serviço e Usuário de Abertura -->
 
             <div class="form-group">
                 <label for="usuario_abertura_nome">Usuário de Abertura <span class="required">*</span></label>
@@ -114,6 +115,53 @@
             </div>
         </div>
 
+        <div class="form-row form-row-3">
+                <div class="form-group">
+                    <label for="tecnico_id">Técnico</label>
+                    <select id="tecnico_id" name="tecnico_id">
+                        <option value="" selected>Selecione um técnico</option>
+                        <?php if (!empty($tecnicos)): ?>
+                            <?php foreach ($tecnicos as $tecnico): ?>
+                                <option value="<?= htmlspecialchars($tecnico['id']) ?>">
+                                    <?= htmlspecialchars($tecnico['nome']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cidade_id">Cidade <span class="required">*</span></label>
+                    <select id="cidade_id" name="cidade_id" required>
+                        <option value="" disabled selected>Selecione uma cidade</option>
+                        <?php if (!empty($cidades)): ?>
+                            <?php foreach ($cidades as $cidade): ?>
+                                <option value="<?= htmlspecialchars($cidade['id']) ?>">
+                                    <?= htmlspecialchars($cidade['nome']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bairro_id">Bairro <span class="required">*</span></label>
+                    <select id="bairro_id" name="bairro_id" required>
+                        <option value="" disabled selected>Selecione um bairro</option>
+                        <?php if (!empty($bairros)): ?>
+                            <?php foreach ($bairros as $bairro): ?>
+                                <option
+                                    value="<?= htmlspecialchars($bairro['id']) ?>"
+                                    data-cidade-id="<?= htmlspecialchars($bairro['cidade_id'] ?? '') ?>"
+                                >
+                                    <?= htmlspecialchars($bairro['nome']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+            </div>
+
         <!-- Linha 3: Datas -->
         <div class="form-row form-row-3">
             <div class="form-group">
@@ -133,15 +181,6 @@
                     type="datetime-local"
                     id="data_agendamento"
                     name="data_agendamento"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="data_conclusao">Data de Conclusão</label>
-                <input
-                    type="datetime-local"
-                    id="data_conclusao"
-                    name="data_conclusao"
                 >
             </div>
         </div>
@@ -166,6 +205,7 @@
                 <i class="fa-solid fa-floppy-disk"></i> Cadastrar OS
             </button>
         </div>
+
     </form>
 </section>   
     </main>

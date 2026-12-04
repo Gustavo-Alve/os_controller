@@ -1,16 +1,18 @@
 <?php
+require_once __DIR__ . '/../../core/Database.php';
 
-// Entidade CIDADE (tabela "cidades")
 class cidadeModel {
-    public int    $id   = 0;
-    public string $nome = '';
-    public string $uf   = '';
+    private $conn;
 
-    public function __construct(array $linha = []) {
-        if ($linha) {
-            $this->id   = (int) $linha['id'];
-            $this->nome = $linha['nome'];
-            $this->uf   = $linha['uf'];
-        }
+    public function __construct() {
+        $this->conn = Database::conectar();
+    }
+
+    public function listarCidade() {
+        $sql = "SELECT id, nome FROM cidades ORDER BY nome ASC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
