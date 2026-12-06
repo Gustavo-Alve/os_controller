@@ -159,7 +159,6 @@
                     name="data_agendamento"
                 >
             </div>
-        </div>
 
         <!-- Linha 4: Observações -->
         <div class="form-group">
