@@ -1,16 +1,23 @@
 <?php
+require_once __DIR__ . '/../../core/Database.php';
 
-// Entidade BAIRRO (tabela "bairros")
 class bairroModel {
-    public int    $id       = 0;
-    public string $nome     = '';
-    public int    $cidadeId = 0;
+    private $conn;
 
-    public function __construct(array $linha = []) {
-        if ($linha) {
-            $this->id       = (int) $linha['id'];
-            $this->nome     = $linha['nome'];
-            $this->cidadeId = (int) $linha['cidade_id'];
-        }
+    public function __construct() {
+        $this->conn = Database::conectar();
+    }
+
+    public function listarPorCidade(int $cidadeId): array {
+        $sql = "SELECT id, nome
+                FROM bairros
+                WHERE cidade_id = :cidade_id
+                ORDER BY nome ASC";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindValue(':cidade_id', $cidadeId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

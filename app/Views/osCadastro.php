@@ -47,7 +47,6 @@
 
         <nav class="nav-tabs">
            <a href="/os_controller/home" class="active">Home</a>
-           <a href="" class="active">Verificar Status</a>
            <a href="/os_controller/os" class="active">Cadastrar OS</a>
         </nav>
     </header>
@@ -146,39 +145,16 @@
 
                 <div class="form-group">
                     <label for="bairro_id">Bairro <span class="required">*</span></label>
-                    <select id="bairro_id" name="bairro_id" required>
-                        <option value="" disabled selected>Selecione um bairro</option>
-                        <?php if (!empty($bairros)): ?>
-                            <?php foreach ($bairros as $bairro): ?>
-                                <option
-                                    value="<?= htmlspecialchars($bairro['id']) ?>"
-                                    data-cidade-id="<?= htmlspecialchars($bairro['cidade_id'] ?? '') ?>"
-                                >
-                                    <?= htmlspecialchars($bairro['nome']) ?>
-                                </option>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
+                    <select id="bairro_id" name="bairro_id" disabled required>
+                        <option value="" disabled selected>Selecione primeiro a cidade</option>
                     </select>
                 </div>
-            </div>
-
-        <!-- Linha 3: Datas -->
-        <div class="form-row form-row-3">
-            <div class="form-group">
-                <label for="data_abertura">Data de Abertura <span class="required">*</span></label>
-                <input
-                    type="datetime-local"
-                    id="data_abertura"
-                    name="data_abertura"
-                    value="<?= date('Y-m-d\TH:i') ?>"
-                    required
-                >
             </div>
 
             <div class="form-group">
                 <label for="data_agendamento">Data de Agendamento</label>
                 <input
-                    type="datetime-local"
+                    type="date"
                     id="data_agendamento"
                     name="data_agendamento"
                 >
@@ -211,6 +187,7 @@
     </main>
 
     <script src="/os_controller/public/assets/js/inatividade.js"></script>
+    <script src="/os_controller/public/assets/js/bairro.js"></script>
     <script src="/os_controller/public/assets/js/dropdown.js"></script>
 </body>
 </html>

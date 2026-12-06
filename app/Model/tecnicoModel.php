@@ -1,16 +1,18 @@
 <?php
+require_once __DIR__ . '/../../core/Database.php';
 
-// Entidade TÉCNICO (tabela "tecnicos")
 class tecnicoModel {
-    public int    $id    = 0;
-    public string $nome  = '';
-    public bool   $ativo = true;
+    private $conn;
 
-    public function __construct(array $linha = []) {
-        if ($linha) {
-            $this->id    = (int) $linha['id'];
-            $this->nome  = $linha['nome'];
-            $this->ativo = (bool) $linha['ativo'];
-        }
+    public function __construct() {
+        $this->conn = Database::conectar();
+    }
+
+    public function listarTecnicos() {
+        $sql = "SELECT id, nome FROM tecnicos ORDER BY nome ASC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
