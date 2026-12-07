@@ -1,0 +1,162 @@
+.os-list-container {
+    max-width: 1200px;
+    margin: 24px auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.os-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.os-list-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #1f2937;
+}
+
+.btn-nova-os {
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.btn-nova-os:hover {
+    background: #1d4ed8;
+}
+
+.empty-msg {
+    text-align: center;
+    color: #6b7280;
+    padding: 32px 0;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.os-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.os-table th,
+.os-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.os-table th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+}
+
+.os-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.acoes-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.form-deletar {
+    display: inline;
+    margin: 0;
+}
+
+.btn-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-editar {
+    background: #f59e0b;
+    color: #fff;
+}
+
+.btn-editar:hover {
+    background: #d97706;
+}
+
+.btn-deletar {
+    background: #ef4444;
+    color: #fff;
+}
+
+.btn-deletar:hover {
+    background: #dc2626;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.os-list-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.filtro-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.filtro-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.filtro-form select {
+    padding: 7px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+.filtro-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.status-aberta       { background: #dbeafe; color: #1d4ed8; }
+.status-agendada     { background: #fef3c7; color: #b45309; }
+.status-em_andamento { background: #e0e7ff; color: #4338ca; }
+.status-concluida    { background: #dcfce7; color: #15803d; }
+.status-cancelada    { background: #fee2e2; color: #b91c1c; }
