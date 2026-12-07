@@ -1,18 +1,14 @@
 <?php
-require_once __DIR__ . '/../../core/Database.php';
+require_once __DIR__ . '/../DAO/tecnicoDAO.php';
 
 class tecnicoModel {
-    private $conn;
+    private tecnicoDAO $dao;
 
     public function __construct() {
-        $this->conn = Database::conectar();
+        $this->dao = new tecnicoDAO();
     }
 
-    public function listarTecnicos() {
-        $sql = "SELECT id, nome FROM tecnicos ORDER BY nome ASC";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    public function listarTecnicos(): array {
+        return $this->dao->listarTodos();
     }
 }

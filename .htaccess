@@ -1,6 +1,9 @@
 Options -Indexes +FollowSymLinks
 RewriteEngine On
 
+# Bloqueia acesso direto a arquivos sensíveis (.env com a senha do banco, .git, tests, database)
+RewriteRule ^(\.env|\.git|tests|database|docs)(/|$) - [F,L]
+
 # Impede loop infinito de redirecionamento interno do Apache (causa comum do 403)
 RewriteCond %{ENV:REDIRECT_STATUS} !^$
 RewriteRule ^ - [L]

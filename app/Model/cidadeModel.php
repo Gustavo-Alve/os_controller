@@ -1,18 +1,14 @@
 <?php
-require_once __DIR__ . '/../../core/Database.php';
+require_once __DIR__ . '/../DAO/cidadeDAO.php';
 
 class cidadeModel {
-    private $conn;
+    private cidadeDAO $dao;
 
     public function __construct() {
-        $this->conn = Database::conectar();
+        $this->dao = new cidadeDAO();
     }
 
-    public function listarCidade() {
-        $sql = "SELECT id, nome FROM cidades ORDER BY nome ASC";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    public function listarCidade(): array {
+        return $this->dao->listar();
     }
 }

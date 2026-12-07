@@ -1,19 +1,14 @@
 <?php
-require_once __DIR__ . '/../../core/Database.php';
+require_once __DIR__ . '/../DAO/tipoServicoDAO.php';
 
 class tipoServicoModel {
-    private $conn;
+    private tipoServicoDAO $dao;
 
     public function __construct() {
-        // Use exatamente a mesma forma de conexão do seu loginModel.php
-        $this->conn = Database::conectar();
+        $this->dao = new tipoServicoDAO();
     }
 
-    public function listarAtivos() {
-        $sql = "SELECT id, descricao FROM tipos_servico WHERE ativo = TRUE ORDER BY descricao ASC";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    public function listarAtivos(): array {
+        return $this->dao->listarAtivos();
     }
 }
